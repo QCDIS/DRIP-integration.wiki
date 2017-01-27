@@ -18,24 +18,23 @@ The DRIP client is a script for building the right requests invoking the DRIP se
 ##Operations (-o, --operation): 
 
 `register`  Registers a user account. 
-
 Example:                                                
 ```
 ./drip_client.sh -l 172.17.0.2 -o register -u test -p 123
 ```
-  
-`plan`  Executes planning for specified components description files. Returns the plan in a file named: `planning_result.xml`
- 
+
+`plan`  Executes planning for specified components description files. Returns the plan in a file named: `planning_result.xml` 
 Example:                                                
 ```
 ./drip_client.sh -l 172.17.0.2 -o plan -u test -p 123 -c input.yaml
 ```
-`upload`  Uploads the infrastructure description files (TOSCA). Must run plan before needs action number
 
+`upload`  Uploads the infrastructure description files (TOSCA). Must run plan before needs action number
 Example:                                                 
 ```
 ./drip_client.sh -l 172.17.0.2 -o upload -u test -p 123
 ```
+
  `configureEC2`  Configure the cloud infrastructure to set domain keys 
 Example:                                                
 ```
@@ -43,28 +42,24 @@ Example:
 ```
    
 `confUserKey`  Uploads the public key which the user want to use to access all his instances. (Optional)
-
 Example:                                                
 ```
 ./drip_client.sh -l 172.17.0.2 -o confUserKey -u test -p 123 -s ~/.ssh/id_rsa.pub 
 ```
    
 `confscript`  Uploads the script that the user wants to use. (Optional). Must run plan before needs action number.
-
 Example:                                                
 ```
 ./drip_client.sh -l 172.17.0.2 -o confscript -u test -p 123 -r sample.sh 
 ```
    
 `execute`  Executes provisioning. Must run plan before needs action number.
-
 Example:                                                
 ```
 ./drip_client.sh -l 172.17.0.2 -o execute -u test -p 123 
 ```
 
 `deploy` Deploy a kubernetes cluster.
-
 Example:                                                
 ```
 ./drip_client.sh -l 172.17.0.2 -o deploy -u test -p 123 
