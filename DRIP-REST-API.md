@@ -213,3 +213,40 @@ Success: script for GUI is uploaded!
 ```
 
 
+Operation: Execute provisioning for a specified action number.
+```
+http://$REST_SERVER:8080/REST_Provisioner/switch/provision/execute
+```
+
+Input parameter (XML String):
+```XML
+<execute>
+    <user>test</user>
+    <pwd>1234</pwd>
+    <action>1481238226760</action>
+</execute>
+```
+
+Responses (XML String):
+```XML
+<result>
+    <status>Fail</status>
+    <info>$REASON</info>
+</result>
+```
+```XML
+<result>
+    <status>Success</status>
+    <info>$INFO</info>
+    <file>$Provisioned_tosca_file_a</file>
+    <file>$Provisioned_tosca_file_b</file>
+</result>
+```
+
+The returned file of $Provisioned_tosca_file_a is the provisioned TOSCA file. They contain the public address information of the instances. 
+The new line symbol in the text of element of file is still represented as "\n".
+
+
+# Deployment agent
+
+
