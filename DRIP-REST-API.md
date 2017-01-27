@@ -12,7 +12,7 @@ Input parameter (XML String):
     <file>tosca_definitions\n</file>
 </plan>
 ```
-The <file> element contains a YAML component description. In this element all new lines have to be represented with the '\n' character. This can be done with sed:
+The `<file>` element contains a YAML component description. In this element all new lines have to be represented with the '\n' character. This can be done with sed:
 ```
  sed ':a;N;$!ba;s/\n/\\n/g'
 ```
