@@ -250,3 +250,31 @@ The new line symbol in the text of element of file is still represented as "\n".
 # Deployment agent
 
 
+Operation: Deploy a kubernetes cluster.
+```
+http://$REST_SERVER:8080/REST_Provisioner/switch/deploy/kubernetes
+```
+
+Input parameter (XML String):
+```XML
+<deploy>
+    <user>test</user>
+    <pwd>1234</pwd>
+    <action>1481238226760</action>
+</deploy>
+```
+
+Responses  (XML String):
+```XML
+<result>
+    <status>Fail</status>
+    <info>$REASON</info>
+</result>
+```
+```XML
+<result>
+    <status>Success</status>
+    <info>$INFO</info>
+    <file>$ADMIN_CONF_FILE</file>
+</result>
+```
