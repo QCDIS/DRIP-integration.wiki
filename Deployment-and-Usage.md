@@ -6,9 +6,9 @@
 
 #Use Example 
 
-*. Get the drip client from [here](https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/scripts/drip_client.sh) 
+1. Get the drip client from [here](https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/scripts/drip_client.sh) 
 
-*. Register a new account:
+2. Register a new account:
 ```
 ./drip_client.sh -l 172.17.0.2 -o register -u test -p 123
 ```
@@ -17,8 +17,7 @@ The output should be something like:
 Success: User test is registered!MT
 ```
 
-*. Get a sample components description file from [here](https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/etc/input.yaml) and submit it to for planning: 
-
+3. Get a sample components description file from [here](https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/etc/input.yaml) and submit it to for planning: 
 ```
 ./drip_client.sh -l 172.17.0.2 -o plan -u test -p 123 -c input.yaml
 ```
@@ -29,30 +28,24 @@ The output should be something like:
 ```
 At the same time files `plan.xml` and `planning_result.xml` should be generated
 
-*. Upload the plan: 
-
+4. Upload the plan: 
 ```
 ./drip_client.sh -l 172.17.0.2 -o upload -u test -p 123
 ```
-
 This should generate files `upload.xml` and `actionNumber`
 
-*. Assuming you have an Amazon Cloud account and the corresponding key, key id and certificates set the configuration: 
-
+5. Assuming you have an Amazon Cloud account and the corresponding key, key id and certificates set the configuration: 
 ```
 ./drip_client.sh -l 172.17.0.2 -o configureEC2 -u test -p 123 -i AKAKAKAKAKAKAK -k o99ifo99ifo99ifo99ifo99ifo99if -d Virginia.pem,California.pem
 ```
-
 Note: The certificates Virginia.pem and California.pem must be separated by commas without spaces
 
-*. Optional. If you wish to log in to the VMs generated you need to upload your public key (preferably rsa). Instructions on how to generate these keys can be found [here](https://help.ubuntu.com/community/SSH/OpenSSH/Keys)
-
+6. Optional. If you wish to log in to the VMs generated you need to upload your public key (preferably rsa). Instructions on how to generate these keys can be found [here](https://help.ubuntu.com/community/SSH/OpenSSH/Keys)
 ```
 ./drip_client.sh -l 172.17.0.2 -o confUserKey -u test -p 123 -s ~/.ssh/id_rsa.pub 
 ```
 
-*. Optional. If you wish to run a predefined script on the VMs, you should upload it by using: 
-
+7. Optional. If you wish to run a predefined script on the VMs, you should upload it by using: 
 ```
 ./drip_client.sh -l 172.17.0.2 -o confscript -u test -p 123 -r sample.sh 
 ```
