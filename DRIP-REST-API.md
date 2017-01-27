@@ -65,4 +65,31 @@ Responses (String):
 ```
 "Success: xxxx"
 ```
+Operation: Configure the user's EC2 account.
 
+URL:
+http://$REST_SERVER:8080/REST_Provisioner/switch/account/configure/ec2
+Input parameter (XML String):
+```XML
+<configure>
+    <user>test</user>
+    <pwd>1234</pwd>
+    <keyid>AKISAKISAKIS</keyid>
+    <key>6J76J76J76J76J76J76J7</key>
+    <loginKey domain_name="Virginia" >sdds\nsdf</loginKey>
+    <loginKey domain_name="California" >sdds\nssdfdf\n</loginKey>
+</configure> 
+```
+
+The **<loginKey>** node has the contents of the PEM certificates with all new lines replaced with the '\n' character. 
+Example: 
+```XML
+<configure>
+    <user>test</user>
+    <pwd>123</pwd>
+    <keyid>AKISAKISAKIS</keyid>
+    <key>6J76J76J76J76J76J76J7</key>
+    <loginKey domain_name="Virginia"> -----BEGIN RSA PRIVATE KEY-----\nMIIFDjBABgkqhkiG9w0BBQ0wMzAbBgkqhkiG9w0BBQwwDg\nMBQGCCqGSIb3DQMHBAgD1kGN4ZslJgSCBMi1xk9jhlPxPc\n9g73NQbtqZwI+9X5OhpSg/2ALxlCCjbqvzg=\n-----END RSA PRIVATE KEY----- </loginKey>
+    <loginKey domain_name="CaliforniaCopy"> -----BEGIN RSA PRIVATE KEY-----\nMIIFDjBABgkqhkiG9w0BBQ0wMzAbBgkqhkiG9w0BBQwwDg\nMBQGCCqGSIb3DQMHBAgD1kGN4ZslJgSCBMi1xk9jhlPxPc\n9g73NQbtqZwI+9X5OhpSg/2ALxlCCjbqvzg=\n-----END RSA PRIVATE KEY-----  </loginKey>
+</configure>
+```
