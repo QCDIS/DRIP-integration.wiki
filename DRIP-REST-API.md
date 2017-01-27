@@ -1,7 +1,7 @@
 # Planner REST API
 Operation: Execute planning for specified components description files.
 ```
-URL: http://$REST_SERVER:8080/REST_Provisioner/switch/plan/planning
+http://$REST_SERVER:8080/REST_Provisioner/switch/plan/planning
 ```
 Input parameter (XML String):
 
@@ -23,15 +23,15 @@ Example:
 </plan>
 ``` 
 
-Output parameter (XML String):
-1. 
+Responses (XML String):
+
 ```XML
 <result>
  	<status>Fail</status>
  	<info>$REASON</info>
  </result>
 ```
-2. 
+
 ```XML
 <result>
  <status>Success</status>
@@ -40,5 +40,29 @@ Output parameter (XML String):
  <file name="Planned_tosca_file_all.yaml" level="0">$Planned_tosca_file_all</file>
 </result>
 ```
+# Provisioner REST API
 
+## Account registration API
+
+Operation: Register a user account.
+```
+http://$REST_SERVER:8080/REST_Provisioner/switch/account/register
+```
+Input parameter (XML String):
+```XML
+<register>
+    <user>test</user>
+    <pwd>1234</pwd>
+</register>
+```
+
+Responses (String):
+
+```
+"Fail: xxxx"
+```
+
+```
+"Success: xxxx"
+```
 
