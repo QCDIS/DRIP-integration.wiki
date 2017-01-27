@@ -12,7 +12,7 @@ Input parameter (XML String):
     <file>tosca_definitions\n</file>
 </plan>
 ```
-The `<file>` element contains a YAML component description. In this element all new lines have to be represented with the '\n' character. This can be done with sed:
+The `<file>` node contains a YAML component description. In this element all new lines have to be represented with the '\n' character. This can be done with sed:
 ```
  sed ':a;N;$!ba;s/\n/\\n/g'
 ```
@@ -123,4 +123,42 @@ Input parameter (XML String):
     <loginPriKey>1234\nfg\nsdfs\n</loginPriKey>
 </configure> 
 ```
-Nodes **<loginPubKey>** and **<loginPriKey> ** must also replace all new lines with the '\n' character 
+Nodes `<loginPubKey>` and `<loginPriKey>` must also replace all new lines with the '\n' character 
+
+Responses (String):
+```
+"Fail: xxxx"
+```
+
+```
+"Success: xxxx"
+```
+
+## Provisioning API
+
+Operation: Upload the infrastructure description files (TOSCA).
+```
+http://$REST_SERVER:8080/REST_Provisioner/switch/provision/upload
+```
+
+Input parameter (XML String):
+```XML
+<upload>
+    <user>test</user>
+    <pwd>1234</pwd>
+    <file name='zh_a.yml' level='1'>tosca_a</file>
+    <file name='zh_b.yml' level='1'>tosca_b</file>
+    <file name='zh_all.yml' level='0'>tosca</file>
+</upload>
+```
+Responses (String):
+```
+"Fail: xxxx"
+```
+
+```
+"Success: Infrastructure files are uploaded! Action number: $AN"
+```
+
+There are two levels of description files for topologies designed by users. If the level attribute for the element file is 1, then this file is the top-level description, which defines how the sub-topologies are connected to each other. If the level attribute is 0, then the file is the low-level description, which describes the topology in one data center in detail. On the other hand, the name of low-level description file must be the sub-topology name appeared in the high-level description file. (For example, here should be zh_a and zh_b.)
+
