@@ -12,7 +12,11 @@ Input parameter (XML String):
     <file>tosca_definitions\n</file>
 </plan>
 ```
-The **<file>** element contains a YAML component description. In this element all new lines have to be represented with the '\n' character. 
+The **<file>** element contains a YAML component description. In this element all new lines have to be represented with the '\n' character. This can be done with sed:
+```
+ sed ':a;N;$!ba;s/\n/\\n/g'
+```
+
 Example: 
 ```XML
 <plan>
@@ -93,3 +97,30 @@ Example:
     <loginKey domain_name="CaliforniaCopy"> -----BEGIN RSA PRIVATE KEY-----\nMIIFDjBABgkqhkiG9w0BBQ0wMzAbBgkqhkiG9w0BBQwwDg\nMBQGCCqGSIb3DQMHBAgD1kGN4ZslJgSCBMi1xk9jhlPxPc\n9g73NQbtqZwI+9X5OhpSg/2ALxlCCjbqvzg=\n-----END RSA PRIVATE KEY-----  </loginKey>
 </configure>
 ```
+Responses (String):
+```
+"Fail: xxxx"
+```
+
+```
+"Success: xxxx"
+```
+
+Operation: Configure the user's ExoGENI account.
+```
+http://$REST_SERVER:8080/REST_Provisioner/switch/account/configure/geni
+```
+Input parameter (XML String):
+
+```XML
+<configure>
+    <user>test</user>
+    <pwd>1234</pwd>
+    <geniKey>1234\nfg\n</geniKey>
+    <geniKeyAlias>geni</geniKeyAlias>
+    <geniKeyPass>123456</geniKeyPass>
+    <loginPubKey>1234\nfg\nss\n</loginPubKey>
+    <loginPriKey>1234\nfg\nsdfs\n</loginPriKey>
+</configure> 
+```
+Nodes **<loginPubKey>** and **<loginPriKey> ** must also replace all new lines with the '\n' character 
