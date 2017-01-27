@@ -162,3 +162,54 @@ Responses (String):
 
 There are two levels of description files for topologies designed by users. If the level attribute for the element file is 1, then this file is the top-level description, which defines how the sub-topologies are connected to each other. If the level attribute is 0, then the file is the low-level description, which describes the topology in one data center in detail. On the other hand, the name of low-level description file must be the sub-topology name appeared in the high-level description file. (For example, here should be zh_a and zh_b.)
 
+For the output, $AN represents the action number returned by the server. It is an indexed number for user to identify his topologies files. It will also be used to execute provisioning. 
+
+
+Operation: Upload the public key which the user want to use to access all his instances. (Optional)
+```
+http://$REST_SERVER:8080/REST_Provisioner/switch/provision/confuserkey
+```
+
+Input parameter (XML String):
+```XML
+<confUserKey>
+    <user>test</user>
+    <pwd>1234</pwd>
+    <userKey name='id_dsa.pub'>tosca\nsdfsdf\n</userKey>
+    <action>1479928399024</action>
+</confUserKey>
+```
+Responses (String):
+
+```
+"Fail: $REASON"
+```
+
+```
+"Success: $INFO"
+```
+
+This is an optional operation. This operation must be invoked before executing provisioning, only when the field `publicKeyPath` or `userName` is not `null` in the TOSCA file. It means that if the user wants to access all the instances with his own private key and user name, he must upload his corresponding public key first.
+
+Upload the script that the user wants to use. (Optional)
+```
+http://$REST_SERVER:8080/REST_Provisioner/switch/provision/confscript
+```
+```XML
+<confScript>
+    <user>test</user>
+    <pwd>1234</pwd>
+    <script> #!/bin/bash\ndir=$(dirname "$0")\ntouch test.txt\n</script>
+    <action>1479928399024</action>
+</confScript >
+```
+
+Responses (String):
+```
+Fail: $REASON
+```
+```
+Success: script for GUI is uploaded!
+```
+
+
