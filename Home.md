@@ -1,8 +1,8 @@
 Welcome to the DRIP-integradation wiki!
 
 # About DRIP 
-Dynamic Real-time infrastructure planner (DRIP) is a collection of modular components that allows application developers to seamlessly plan a customized virtual infrastructure based on application level constraints of QoS and resource budgets, provisioning the virtual infrastructure using standardized interface (e.g., TOSCA and OCCI), deploy application components onto the virtual infrastructure, and start the execution.
 
+Dynamic Real-time infrastructure planner (DRIP) is a collection of modular components that allows application developers to seamlessly plan a customized virtual infrastructure based on application level constraints of QoS and resource budgets, provisioning the virtual infrastructure using standardized interface (e.g., TOSCA and OCCI), deploy application components onto the virtual infrastructure, and start the execution.  DRIP is also included in the SWITCH workbench as one of the three key sub-systems. 
 
 The DRIP is developed by the research team of Quality Critical Applications on Programmable Infrastructure (QCAPI) in the [System and Network Engineering Research Group (SNE)](https://ivi.fnwi.uva.nl/sne/) at University of Amsterdam. The development of DRIP is coordinated by Zhiming Zhao. Core developers include Junchao Wang, Huan Zhou, Yang Hu, Paul Martin, Arie Taal and Spiros Koulouzis. 
 
