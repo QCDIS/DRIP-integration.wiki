@@ -20,7 +20,7 @@ Key components:
 3. The infrastructure provisioner (provisioning agent) takes the infrastructure plans produced by the planner using TOSCA as input, and directs the provisioning of virtual infrastructure onto underlying infrastructure services. It uses OCCI as default provisioning interface, and currently has been tested on [ExoGENI](http://www.exogeni.net/), EC2 and EGI fed cloud.
 4. The deployment agent installs application components onto provisioned infrastructure.
 5. A cloud broker (discovery agent) periodically updates the provider information, resource types, and the performance information of the application components on specific resource types in the knowledge base.
-6. A knowledge base uses the semantic models developed in the SWITCH and ENVRIPLUS projects, and maintains the descriptions of the cloud providers, resource types, performance characteristics, and other relevant information. The knowledge base also provide interface for these agents to look up provider, resources and the runtime status during the execution.
+6. A knowledge base uses the semantic models developed in the SWITCH, and maintains the descriptions of the cloud providers, resource types, performance characteristics, and other relevant information. The knowledge base also provide interface for these agents to look up provider, resources and the runtime status during the execution.
 7. A number of control agents wrap the programmability provided by the virtual infrastructures, e.g., horizontal and vertical scaling of virtual machines, and provide interface for application to dynamically manipulate the infrastructure at runtime.
 
 ![](https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/images/logo-sne-big-flat_100x75.png)
