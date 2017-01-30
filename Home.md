@@ -6,7 +6,7 @@ Dynamic Real-time infrastructure planner (DRIP) is a collection of modular compo
 
 The DRIP is developed by the research team of Quality Critical Applications on Programmable Infrastructure (QCAPI) in the [System and Network Engineering Research Group (SNE)](https://ivi.fnwi.uva.nl/sne/) at University of Amsterdam. The development of DRIP is coordinated by Zhiming Zhao. Core developers include Junchao Wang, Huan Zhou, Yang Hu, Paul Martin, Arie Taal and Spiros Koulouzis. 
 
-The DRIP components are developed in open source under the Apache license; the software has been containerized and can be provisioned and deployed on federated virtual infrastructures. The development of DRIP is supported by the European Union Horizon 2020 research and innovation program under grant agreements No. 643963 (SWITCH), No. 654182 (ENVRIPLUS) and No. 676247 (VRE4EIC).
+The DRIP components are developed in open source under the Apache license; the software has been containerized and can be provisioned and deployed on federated virtual infrastructures. The development of DRIP is supported by the European Union Horizon 2020 research and innovation program under grant agreements No. 643963 ([SWITCH](http://www.switchproject.eu/)).
 
 # Key components
 The DRIP system contains a number of micro services (agents):
@@ -25,5 +25,4 @@ Key components:
 
 ![](https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/images/logo-sne-big-flat_100x75.png)
 ![](https://github.com/QCAPI-DRIP/DRIP-integradation/blob/master/images/switch_100x100.png)
-![](https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/images/envri_200x150.png)
 
