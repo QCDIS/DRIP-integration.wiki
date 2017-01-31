@@ -15,7 +15,7 @@ Run the container:
 ```
 sudo docker run --name drip-inst -d drip
 ```
-More information on running Docker images can be found [here](https://docs.docker.com/engine/reference/run/))  
+More information on running Docker images can be found [here](https://docs.docker.com/engine/reference/run/) 
 ***
 To get the IP of the drip-inst container you can run:
 ```
