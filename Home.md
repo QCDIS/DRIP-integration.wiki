@@ -10,10 +10,6 @@ The DRIP components are made available as open source under the Apache 2.0 licen
 
 # Architecture and key components
 
-The DRIP system contains a number of agent-based micro-services:
-
-
-# Key components
 The DRIP system contains a number of micro services (agents):
 
 ![](https://staff.fnwi.uva.nl/z.zhao/software/drip/index_files/image002.png)
@@ -27,6 +23,10 @@ DRIP has a number of key components:
 5. Discovery agents periodically update cloud provider information used for the planning and provisioning of infrastructure (including resource types), and helps acquire information regarding the performance of particular application components on specific resource types to put into the knowledge base.
 6. A knowledge base uses the semantic models developed in the SWITCH and ENVRIPLUS projects, and maintains the descriptions of the cloud providers, resource types, performance characteristics, and other relevant information. The knowledge base also provides an interface for these agents to look up providers, resources and runtime status data during the execution of an application.
 7. A number of control agents provide access to the underlying programmability provided by the virtual infrastructures, e.g., horizontal and vertical scaling of virtual machines, by providing interfaces by which the infrastructure hosting an application can be dynamically manipulated at runtime.
+
+# Support
+
+The DRIP system is developed using the Apache license version 2.0. It is open source, and there is no warrant on the software quality. We welcome any suggestions on software features, use-cases and joint research activities. Please contact us via email: z.zhao@uva.nl.
 
 ![](https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/images/logo-sne-big-flat_100x75.png)
 ![](https://github.com/QCAPI-DRIP/DRIP-integradation/blob/master/images/switch_100x100.png)
