@@ -8,7 +8,7 @@ $ sudo docker build -t drip .
 ```
 
 ```
-$sudo docker run --name drip-inst -p 127.0.0.1:8080:8080 -d drip
+$sudo docker run --name drip-inst -p 8080:8080 -d drip
 ```
 
 Wait for about 30s so that all servers come on line and add the default admin account:
