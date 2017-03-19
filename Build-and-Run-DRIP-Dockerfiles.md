@@ -1,7 +1,7 @@
 # Build Dockerfile for single node DRIP
 
 ```
-$ wget https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/Dockerfiles/PlanProDep/Dockerfile
+$ wget https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/Dockerfiles/drip-suite/Dockerfile
 ```
 ```
 $ sudo docker build -t drip .
