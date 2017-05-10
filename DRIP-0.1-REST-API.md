@@ -348,3 +348,21 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -X DELETE $HOST/drip-api/user/v1.0/prov
 #### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_delete_DELETE
 
+## 6. Deploy software :
+
+
+### 6.2 Get the ids of the provisioned resources:
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/ids
+```
+#### Documentation
+https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_getIds_GET
+
+### 6.3 Deploy kubernetes cluster (it may take some time):
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"kubernetes\"}" $HOST/drip-api/user/v1.0/deployer/deploy
+```
+#### Documentation
+https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
+https://qcapi-drip.github.io/DRIP-integradation/json_DeployRequest.html
+
