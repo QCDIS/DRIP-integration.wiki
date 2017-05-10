@@ -396,8 +396,18 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X 
 ### 6.5 Deploy ansible (it may take some time):
 #### 6.5.1 Post playbook:
 ```
+ curl -o sysbench_playbook.yml https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/playbooks/sysbench_playbook.yml 
 
-
+curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @sysbench_playbook.yml $HOST/drip-api/user/v1.0/deployer/configuration/post
+```
+#### 6.5.2 Run playbook:
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"ansible\",\"configurationID\":\"$CONFIGURATION_ID\"}" $HOST/drip-api/user/v1.0/deployer/deploy
+```
+#### Documentation
+https://qcapi-drip.github.io/DRIP-integradation/resource_ConfigurationController.html#resource_ConfigurationController_post_POST
+https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
+https://qcapi-drip.github.io/DRIP-integradation/json_DeployRequest.html
 
 ### 6.4 Get deployment response:
 ```
