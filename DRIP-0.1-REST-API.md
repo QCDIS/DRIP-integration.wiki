@@ -272,14 +272,14 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/tosca/ids
 ```
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_getIds_GET
-
+***
 Inspect TOSCA: 
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/tosca/$TOSCA_ID/?format=yml
 ```
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_get_GET
-
+***
 Get plan:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/plan/$TOSCA_ID
@@ -295,14 +295,14 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/ids
 ```
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_getIds_GET
-
+***
 Inspect plan: 
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/$PLAN_ID/?format=yml
 ```
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_get_GET
-
+***
 Get the ids of the cloud credentials:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/credentials/cloud/ids
@@ -310,8 +310,7 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/credentials/cl
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_getIds_GET
 
-
-
+***
 Inspect cloud credentials: 
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/credentials/cloud/$CLOUD_CREDENTIAL_ID
@@ -319,8 +318,7 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/credentials/cl
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_get_GET
 
-
-
+***
 Provision Resources (It may take some time): 
 ```
  curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"cloudCredentialsIDs\":[\"$CLOUD_CREDENTIAL_ID\"],\"planID\": \"$PLAN_ID\"}" $HOST/drip-api/user/v1.0/provisioner/provision
@@ -329,7 +327,7 @@ Provision Resources (It may take some time):
 https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_provision_POST
 https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionRequest.html
 
-
+***
 
 Make sure that the provision is done correctly. Check the ProvisionResponse: 
 ```
@@ -340,7 +338,7 @@ In ``deployParameters`` check the fields ``ip`` are not null
 https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_get_GET
 https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionResponse.html
 
-
+***
 
 If the fields ``ip`` are null delete and provision for new resources: 
 ```
