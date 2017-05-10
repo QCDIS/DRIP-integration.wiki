@@ -33,20 +33,15 @@ repositories:
         token_type: X-Auth-Token
         # token encoded in Base64
         token: 604bbe45ac7143a79e14f3158df67091
-
-
 artifact_types:
   tosca.artifacts.Deployment.Image.Container.Docker:
     derived_from: tosca.artifacts.Deployment.Image
-
-
 data_types:
   Switch.datatypes.QoS.AppComponent:
     derived_from: tosca.datatypes.Root
     properties:
       response_time:
         type: string
-
   Switch.datatypes.Application.Connection.EndPoint:
     derived_from: tosca.datatypes.Root
     properties:
@@ -58,7 +53,6 @@ data_types:
         type: string
       port_name:
         type: string
-
   Switch.datatypes.Application.Connection.Multicast:
     derived_from: tosca.datatypes.Root
     properties:
@@ -66,7 +60,6 @@ data_types:
         type: string
       multicastAddrPort:
         type: integer
-
   Switch.datatypes.Network.EndPoint:
     derived_from: tosca.datatypes.Root
     properties:
@@ -78,7 +71,6 @@ data_types:
         type: string
       port_name:
         type: string
-
   Switch.datatypes.Network.Multicast:
     derived_from: tosca.datatypes.Root
     properties:
@@ -86,10 +78,7 @@ data_types:
         type: string
       multicastAddrPort:
         type: integer
-
-
 node_types:
-
   Switch.nodes.Application.Container.Docker:
     derived_from: tosca.nodes.Container.Application
     properties:
@@ -112,7 +101,6 @@ node_types:
               type: list
               entry_schema:
                 type: string
-
   Switch.nodes.Application.Container.Docker.MOG.InputDistributor:
     derived_from: Switch.nodes.Application.Container.Docker
     artifacts:
@@ -133,7 +121,6 @@ node_types:
         type: integer
       videoHeight:
         type: integer
-
   Switch.nodes.Application.Container.Docker.MOG.ProxyTranscoder:
     derived_from: Switch.nodes.Application.Container.Docker 
     artifacts:
@@ -150,7 +137,6 @@ node_types:
         type: integer
       videoHeight:
         type: integer
-
   Switch.nodes.Application.Connection:
     derived_from: tosca.nodes.Root 
     properties:
@@ -166,7 +152,6 @@ node_types:
         type: string
       multicast:
         type: Switch.datatypes.Application.Connection.Multicast
-
   Switch.nodes.Compute:
     derived_from: tosca.nodes.Compute
     properties:
@@ -188,7 +173,6 @@ node_types:
         type: string
       ssh_credential:
         type: tosca.datatypes.Credential
-
   Switch.nodes.Network:
     derived_from: tosca.nodes.network.Network
     properties:
@@ -204,10 +188,7 @@ node_types:
         type: Switch.datatypes.Network.EndPoint
       multicast:
         type: Switch.datatypes.Network.Multicast
-
-
-topology_template:
-  
+topology_template
   node_templates:
     2d13d708e3a9441ab8336ce874e08dd1:
       type: Switch.nodes.Application.Container.Docker.MOG.InputDistributor
@@ -370,14 +351,13 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.htm
 
 ## 6. Deploy software :
 
-
 ### 6.2 Get the ids of the provisioned resources:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/ids
 ```
 #### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_getIds_GET
-
+***
 ### 6.3 Deploy kubernetes cluster (it may take some time):
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"kubernetes\"}" $HOST/drip-api/user/v1.0/deployer/deploy
@@ -385,14 +365,13 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X 
 #### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
 https://qcapi-drip.github.io/DRIP-integradation/json_DeployRequest.html
-
+***
 
 ### 6.4 Deploy swarm cluster (it may take some time):
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"swarm\"}" $HOST/drip-api/user/v1.0/deployer/deploy
 ```
-
-
+***
 ### 6.5 Deploy ansible (it may take some time):
 #### 6.5.1 Post playbook:
 ```
@@ -400,6 +379,7 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X 
 
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @sysbench_playbook.yml $HOST/drip-api/user/v1.0/deployer/configuration/post
 ```
+***
 #### 6.5.2 Run playbook:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"ansible\",\"configurationID\":\"$CONFIGURATION_ID\"}" $HOST/drip-api/user/v1.0/deployer/deploy
@@ -408,7 +388,7 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X 
 https://qcapi-drip.github.io/DRIP-integradation/resource_ConfigurationController.html#resource_ConfigurationController_post_POST
 https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
 https://qcapi-drip.github.io/DRIP-integradation/json_DeployRequest.html
-
+***
 ### 6.4 Get deployment response:
 ```
  curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID
