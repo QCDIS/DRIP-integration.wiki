@@ -272,12 +272,14 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/tosca/ids
 ```
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_getIds_GET
+
 Inspect TOSCA: 
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/tosca/$TOSCA_ID/?format=yml
 ```
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_get_GET
+
 Get plan:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/plan/$TOSCA_ID
@@ -306,7 +308,6 @@ Get the ids of the cloud credentials:
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/credentials/cloud/ids
 ```
 ### Documentation
-
 https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_getIds_GET
 
 Inspect cloud credentials: 
@@ -329,7 +330,6 @@ Make sure that the provision is done correctly. Check the ProvisionResponse:
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID
 ```
 In ``deployParameters`` check the fields ``ip`` are not null
-
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_get_GET
 https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionResponse.html
