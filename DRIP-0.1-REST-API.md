@@ -21,7 +21,8 @@ https://qcapi-drip.github.io/DRIP-integradation/json_CloudCredentials.html
 
 ## 3. Post a TOSCA description:
 ```
-curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d 'tosca_definitions_version: tosca_simple_yaml_1_0
+curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: text/plain" -X POST --data-binary '
+tosca_definitions_version: tosca_simple_yaml_1_0
 description: example file for infrastructure planner
 repositories:
     MOG_docker_hub: 
@@ -32,15 +33,20 @@ repositories:
         token_type: X-Auth-Token
         # token encoded in Base64
         token: 604bbe45ac7143a79e14f3158df67091
+
+
 artifact_types:
   tosca.artifacts.Deployment.Image.Container.Docker:
     derived_from: tosca.artifacts.Deployment.Image
+
+
 data_types:
   Switch.datatypes.QoS.AppComponent:
     derived_from: tosca.datatypes.Root
     properties:
       response_time:
         type: string
+
   Switch.datatypes.Application.Connection.EndPoint:
     derived_from: tosca.datatypes.Root
     properties:
@@ -52,6 +58,7 @@ data_types:
         type: string
       port_name:
         type: string
+
   Switch.datatypes.Application.Connection.Multicast:
     derived_from: tosca.datatypes.Root
     properties:
@@ -59,6 +66,7 @@ data_types:
         type: string
       multicastAddrPort:
         type: integer
+
   Switch.datatypes.Network.EndPoint:
     derived_from: tosca.datatypes.Root
     properties:
@@ -70,6 +78,7 @@ data_types:
         type: string
       port_name:
         type: string
+
   Switch.datatypes.Network.Multicast:
     derived_from: tosca.datatypes.Root
     properties:
@@ -77,7 +86,10 @@ data_types:
         type: string
       multicastAddrPort:
         type: integer
+
+
 node_types:
+
   Switch.nodes.Application.Container.Docker:
     derived_from: tosca.nodes.Container.Application
     properties:
@@ -100,6 +112,7 @@ node_types:
               type: list
               entry_schema:
                 type: string
+
   Switch.nodes.Application.Container.Docker.MOG.InputDistributor:
     derived_from: Switch.nodes.Application.Container.Docker
     artifacts:
@@ -120,6 +133,7 @@ node_types:
         type: integer
       videoHeight:
         type: integer
+
   Switch.nodes.Application.Container.Docker.MOG.ProxyTranscoder:
     derived_from: Switch.nodes.Application.Container.Docker 
     artifacts:
@@ -136,6 +150,7 @@ node_types:
         type: integer
       videoHeight:
         type: integer
+
   Switch.nodes.Application.Connection:
     derived_from: tosca.nodes.Root 
     properties:
@@ -151,6 +166,7 @@ node_types:
         type: string
       multicast:
         type: Switch.datatypes.Application.Connection.Multicast
+
   Switch.nodes.Compute:
     derived_from: tosca.nodes.Compute
     properties:
@@ -172,6 +188,7 @@ node_types:
         type: string
       ssh_credential:
         type: tosca.datatypes.Credential
+
   Switch.nodes.Network:
     derived_from: tosca.nodes.network.Network
     properties:
@@ -187,7 +204,10 @@ node_types:
         type: Switch.datatypes.Network.EndPoint
       multicast:
         type: Switch.datatypes.Network.Multicast
+
+
 topology_template:
+  
   node_templates:
     2d13d708e3a9441ab8336ce874e08dd1:
       type: Switch.nodes.Application.Container.Docker.MOG.InputDistributor
@@ -365,4 +385,26 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X 
 #### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
 https://qcapi-drip.github.io/DRIP-integradation/json_DeployRequest.html
+
+
+### 6.4 Deploy swarm cluster (it may take some time):
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"swarm\"}" $HOST/drip-api/user/v1.0/deployer/deploy
+```
+
+
+### 6.5 Deploy ansible (it may take some time):
+#### 6.5.1 Post playbook:
+```
+
+
+
+### 6.4 Get deployment response:
+```
+ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID
+```
+#### Documentation
+https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_get_GET
+https://qcapi-drip.github.io/DRIP-integradation/json_DeployResponse.html
+
 
