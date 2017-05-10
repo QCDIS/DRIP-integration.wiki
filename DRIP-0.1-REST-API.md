@@ -310,12 +310,16 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/credentials/cl
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_getIds_GET
 
+
+
 Inspect cloud credentials: 
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/credentials/cloud/$CLOUD_CREDENTIAL_ID
 ```
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_get_GET
+
+
 
 Provision Resources (It may take some time): 
 ```
@@ -324,6 +328,8 @@ Provision Resources (It may take some time):
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_provision_POST
 https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionRequest.html
+
+
 
 Make sure that the provision is done correctly. Check the ProvisionResponse: 
 ```
@@ -334,10 +340,12 @@ In ``deployParameters`` check the fields ``ip`` are not null
 https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_get_GET
 https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionResponse.html
 
-If the fields ``ip`` are null delete: 
+
+
+If the fields ``ip`` are null delete and provision for new resources: 
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X DELETE $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID
 ```
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_delete_DELETE
-and provision for new resources.
+
