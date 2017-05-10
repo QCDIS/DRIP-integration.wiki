@@ -323,7 +323,7 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/credentials/cl
 ***
 ### 5.5 Provision Resources (It may take some time): 
 ```
- curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"cloudCredentialsIDs\":[\"$CLOUD_CREDENTIAL_ID\"],\"planID\": \"$PLAN_ID\"}" $HOST/drip-api/user/v1.0/provisioner/provision
+curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"cloudCredentialsIDs\":[\"$CLOUD_CREDENTIAL_ID\"],\"planID\": \"$PLAN_ID\"}" $HOST/drip-api/user/v1.0/provisioner/provision
 ```
 #### Documentation
 * https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_provision_POST
@@ -375,7 +375,7 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X 
 ### 6.5 Deploy ansible (it may take some time):
 #### 6.5.1 Post playbook:
 ```
- curl -o sysbench_playbook.yml https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/playbooks/sysbench_playbook.yml 
+curl -o sysbench_playbook.yml https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/playbooks/sysbench_playbook.yml 
 
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @sysbench_playbook.yml $HOST/drip-api/user/v1.0/deployer/configuration/post
 ```
@@ -391,10 +391,16 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X 
 ***
 ### 6.4 Get deployment response:
 ```
- curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID
 ```
 #### Documentation
 * https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_get_GET
 * https://qcapi-drip.github.io/DRIP-integradation/json_DeployResponse.html
-
+***
+### 6.4 Get ansible output:
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/ansible/$ANSIBLE_ID
+```
+#### Documentation
+https://qcapi-drip.github.io/DRIP-integradation/resource_AnsibleOutputController.html#resource_AnsibleOutputController_getIds_GET
 
