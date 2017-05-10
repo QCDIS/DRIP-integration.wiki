@@ -19,7 +19,7 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsControl
 https://qcapi-drip.github.io/DRIP-integradation/json_CloudCredentials.html
 
 
-## 3. Upload a TOSCA description 
+## 3. Post a TOSCA description 
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d 'tosca_definitions_version: tosca_simple_yaml_1_0
 description: example file for infrastructure planner
@@ -261,5 +261,21 @@ topology_template:
         multicast:
           multicastAddrIP: 255.2.2.0
           multicastAddrPort: 3000' $HOST/drip-api/user/v1.0/tosca/post
+```
+### Documentation: 
+https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_post_POST
+
+## 4. Get Plan
+Get the ids of the uploaded TOSCA descriptions:
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/tosca/ids
+```
+Inspect TOSCA: 
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/tosca/$TOSCA_ID/?format=yml
+```
+Get plan:
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/plan/$TOSCA_ID
 ```
 
