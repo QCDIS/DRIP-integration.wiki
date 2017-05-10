@@ -7,16 +7,16 @@ The the most calls on drip result in a response of an ID. Using this ID a user c
 curl -k -u $ADMIN_USERNAME:$ADMIN_PASSWORD -H "Content-type: application/json" -X POST -d "{\"password\" : \"$USER_PASSWORD\",  \"username\" : \"$USER_USERNAME\",  \"accountNonExpired\" : true,  \"accountNonLocked\" : true,  \"credentialsNonExpired\" : true,  \"enabled\" : true,  \"roles\" : [\"USER\"]}" https://$HOST/drip-api/manager/v1.0/user/register 
 ```
 ### Documentation: 
-https://qcapi-drip.github.io/DRIP-integradation/resource_UserController.html#resource_UserController_register_POST 
-https://qcapi-drip.github.io/DRIP-integradation/json_User.html
+* https://qcapi-drip.github.io/DRIP-integradation/resource_UserController.html#resource_UserController_register_POST 
+* https://qcapi-drip.github.io/DRIP-integradation/json_User.html
 
 ## 2. Upload cloud credentials
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"secretKey\": \"$CLOUD_KEY\",\"accessKeyId\": \"$CLOUD_KEY_ID\",\"cloudProviderName\":\"$CLOUD_PROVIDER\"}"  https://$HOST/drip-api/user/v1.0/credentials/cloud/
 ```
 ### Documentation: 
-https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_postCredentials_POST
-https://qcapi-drip.github.io/DRIP-integradation/json_CloudCredentials.html
+* https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_postCredentials_POST
+* https://qcapi-drip.github.io/DRIP-integradation/json_CloudCredentials.html
 
 
 ## 3. Post a TOSCA description:
@@ -264,7 +264,7 @@ topology_template
           multicastAddrPort: 3000' $HOST/drip-api/user/v1.0/tosca/post
 ```
 ### Documentation: 
-https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_post_POST
+* https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_post_POST
 
 ## 4. Get Plan
 ### 4.1 Get the ids of the uploaded TOSCA descriptions:
@@ -272,14 +272,14 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#re
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/tosca/ids
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_getIds_GET
+* https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_getIds_GET
 ***
 ### 4.2 Inspect TOSCA: 
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/tosca/$TOSCA_ID/?format=yml
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_get_GET
+* https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_get_GET
 ***
 ### 4.3 Get plan:
 ```
@@ -296,21 +296,21 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/ids
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_getIds_GET
+* https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_getIds_GET
 ***
 ### 5.2 Inspect plan: 
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/$PLAN_ID/?format=yml
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_get_GET
+* https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_get_GET
 ***
 ### 5.3 Get the ids of the cloud credentials:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/credentials/cloud/ids
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_getIds_GET
+* https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_getIds_GET
 
 ***
 ### 5.4 Inspect cloud credentials: 
@@ -318,7 +318,7 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsControl
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/credentials/cloud/$CLOUD_CREDENTIAL_ID
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_get_GET
+* https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_get_GET
 
 ***
 ### 5.5 Provision Resources (It may take some time): 
@@ -326,8 +326,8 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsControl
  curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"cloudCredentialsIDs\":[\"$CLOUD_CREDENTIAL_ID\"],\"planID\": \"$PLAN_ID\"}" $HOST/drip-api/user/v1.0/provisioner/provision
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_provision_POST
-https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionRequest.html
+* https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_provision_POST
+* https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionRequest.html
 
 ***
 
@@ -337,8 +337,8 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$P
 ```
 In ``deployParameters`` check the fields ``ip`` are not null
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_get_GET
-https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionResponse.html
+* https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_get_GET
+* https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionResponse.html
 
 ***
 
@@ -347,7 +347,7 @@ https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionResponse.html
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X DELETE $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_delete_DELETE
+* https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_delete_DELETE
 
 ## 6. Deploy software :
 
@@ -356,15 +356,15 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.htm
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/ids
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_getIds_GET
+* https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_getIds_GET
 ***
 ### 6.3 Deploy kubernetes cluster (it may take some time):
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"kubernetes\"}" $HOST/drip-api/user/v1.0/deployer/deploy
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
-https://qcapi-drip.github.io/DRIP-integradation/json_DeployRequest.html
+* https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
+* https://qcapi-drip.github.io/DRIP-integradation/json_DeployRequest.html
 ***
 
 ### 6.4 Deploy swarm cluster (it may take some time):
@@ -385,16 +385,16 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" -
 curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"ansible\",\"configurationID\":\"$CONFIGURATION_ID\"}" $HOST/drip-api/user/v1.0/deployer/deploy
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_ConfigurationController.html#resource_ConfigurationController_post_POST
-https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
-https://qcapi-drip.github.io/DRIP-integradation/json_DeployRequest.html
+* https://qcapi-drip.github.io/DRIP-integradation/resource_ConfigurationController.html#resource_ConfigurationController_post_POST
+* https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
+* https://qcapi-drip.github.io/DRIP-integradation/json_DeployRequest.html
 ***
 ### 6.4 Get deployment response:
 ```
  curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID
 ```
 #### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_get_GET
-https://qcapi-drip.github.io/DRIP-integradation/json_DeployResponse.html
+* https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_get_GET
+* https://qcapi-drip.github.io/DRIP-integradation/json_DeployResponse.html
 
 
