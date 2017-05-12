@@ -1,4 +1,4 @@
-## Post top level plan:
+## 1. Post top level plan:
 ```
 PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @egi-level-0.yml $HOST/drip-api/user/v1.0/planner/post/egi-level-0`
 ```
@@ -8,19 +8,29 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#
 ***
  
 
-Post lower level plan:
+## 2. Post lower level plan:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @egi-level-1.yml $HOST/drip-api/user/v1.0/planner/post/1/egi-level-1/$PLAN_ID
 ```
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_postLow_POST
-
 ***
 
 
-Inspect uploaded plan:
+3. Inspect uploaded plan:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/planner/$PLAN_ID/?format=yml
 ```
 ### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_get_GET
+
+***
+
+
+## 4. Upload cloud credentials
+```
+CLOUD_CREDENTAIL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "    {\"secretKey\": \"$MY_PROXY_PASSWORD\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\",\"attributes\":{\"trustedCertificatesURL\": \"$CA_CERTS_URL\",\"myProxyEndpoint\": \"$MY_PROXY_ENDPOINT\"}}" $HOST/drip-api/user/v1.0/credentials/cloud/`
+```
+### Documentation: 
+* https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_postCredentials_POST
+* https://qcapi-drip.github.io/DRIP-integradation/json_CloudCredentials.html
