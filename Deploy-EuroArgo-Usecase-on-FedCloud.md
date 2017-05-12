@@ -29,8 +29,19 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#
 
 ## 4. Upload cloud credentials
 ```
-CLOUD_CREDENTAIL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "    {\"secretKey\": \"$MY_PROXY_PASSWORD\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\",\"attributes\":{\"trustedCertificatesURL\": \"$CA_CERTS_URL\",\"myProxyEndpoint\": \"$MY_PROXY_ENDPOINT\"}}" $HOST/drip-api/user/v1.0/credentials/cloud/`
+CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "    {\"secretKey\": \"$MY_PROXY_PASSWORD\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\",\"attributes\":{\"trustedCertificatesURL\": \"$CA_CERTS_URL\",\"myProxyEndpoint\": \"$MY_PROXY_ENDPOINT\"}}" $HOST/drip-api/user/v1.0/credentials/cloud/`
 ```
 ### Documentation: 
 * https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_postCredentials_POST
 * https://qcapi-drip.github.io/DRIP-integradation/json_CloudCredentials.html
+
+
+## 5 Provision Resources (It may take some time): 
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"cloudCredentialsIDs\":[\"$CLOUD_CREDENTIAL_ID\"],\"planID\": \"$PLAN_ID\"}" $HOST/drip-api/user/v1.0/provisioner/provision
+```
+### Documentation
+* https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_provision_POST
+* https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionRequest.html
+
+***
