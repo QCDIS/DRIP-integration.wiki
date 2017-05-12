@@ -43,5 +43,28 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X 
 ### Documentation
 * https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_provision_POST
 * https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionRequest.html
+***
+
+## 6 Deploy ansible (it may take some time):
+### 6.1 Post playbook:
+```
+CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @euroArgo_conf_playbook.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
+```
+***
+### 6.2 Run playbook:
+```
+DEPLOY_CONF_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"ansible\",\"configurationID\":\"$CONFIGURATION_ID\"}" $HOST/drip-api/user/v1.0/deployer/deploy`
+```
+#### Documentation
+* https://qcapi-drip.github.io/DRIP-integradation/resource_ConfigurationController.html#resource_ConfigurationController_post_POST
+* https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
+* https://qcapi-drip.github.io/DRIP-integradation/json_DeployRequest.html
+***
+
+### 6.2 Get deployment output:
+```
+
+```
+#### Documentation
 
 ***
