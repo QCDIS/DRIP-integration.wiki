@@ -388,6 +388,11 @@ Save the key pair:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/keys/$KEY_ID | jq -r .privateKey.key > id_rsa
 ```
+Change the key permission:
+```
+chmod 700 id_rsa
+```
+
 Get the master IP:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq -r .deployParameters[0].ip
