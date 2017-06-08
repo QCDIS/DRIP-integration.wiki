@@ -375,6 +375,25 @@ Check deployment output
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID
 ```
+To log in to the master node get the ssh key pairs:
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq .deployerKeyPairIDs
+```
+
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/keys/$KEY_ID 
+```
+Save the key pair:
+
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/keys/$KEY_ID | jq -r .privateKey.key > id_rsa
+```
+Get the master IP:
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq -r .deployParameters[0].ip
+```
+
+
 ***
 
 ### 6.4 Get ansible output:
