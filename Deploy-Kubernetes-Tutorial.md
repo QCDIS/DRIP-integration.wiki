@@ -371,6 +371,10 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X 
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"swarm\"}" $HOST/drip-api/user/v1.0/deployer/deploy
 ```
+Check deployment output 
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID
+```
 ***
 
 ### 6.4 Get ansible output:
