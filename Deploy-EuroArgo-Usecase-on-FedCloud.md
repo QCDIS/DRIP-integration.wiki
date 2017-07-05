@@ -30,9 +30,19 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#
 
 
 ## 4. Upload cloud credentials
+### 4.1 Using MyProxy 
 ```
-CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "    {\"secretKey\": \"$MY_PROXY_PASSWORD\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\",\"attributes\":{\"trustedCertificatesURL\": \"$CA_CERTS_URL\",\"myProxyEndpoint\": \"$MY_PROXY_ENDPOINT\"}}" $HOST/drip-api/user/v1.0/credentials/cloud/`
+CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "    {\"secretKey\": \"$MY_PROXY_PASSWORD\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\",\"attributes\":{\"voNames\": \"$VO_NAMES\",\"myProxyEndpoint\": \"$MY_PROXY_ENDPOINT\"}}" $HOST/drip-api/user/v1.0/credentials/cloud/`
 ```
+The `VO_NAMES` should be comma-separated values e.g. "voNames":"vo1,vo2,vo3"
+
+### 4.1 Using a proxy file:
+```
+cat /tmp/x509up_u1000 |  sed ':a;N;$!ba;s/\n/\\n/g' > tmp
+PROXY=`cat tmp`
+CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "    {\"secretKey\": \"$PROXY\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\",\"attributes\":{\"voNames\": \"$VO_NAMES\",\"myProxyEndpoint\": \"$MY_PROXY_ENDPOINT\"}}" $HOST/drip-api/user/v1.0/credentials/cloud/`
+```
+
 ### Documentation: 
 * https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_postCredentials_POST
 * https://qcapi-drip.github.io/DRIP-integradation/json_CloudCredentials.html
