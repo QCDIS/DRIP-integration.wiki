@@ -40,7 +40,7 @@ The `VO_NAMES` should be comma-separated values e.g. "voNames":"vo1,vo2,vo3"
 ```
 cat /tmp/x509up_u1000 |  sed ':a;N;$!ba;s/\n/\\n/g' > tmp
 PROXY=`cat tmp`
-CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "    {\"secretKey\": \"$PROXY\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\",\"attributes\":{\"voNames\": \"$VO_NAMES\",\"myProxyEndpoint\": \"$MY_PROXY_ENDPOINT\"}}" $HOST/drip-api/user/v1.0/credentials/cloud/`
+CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "    {\"secretKey\": \"$PROXY\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\"}" $HOST/drip-api/user/v1.0/credentials/cloud/`
 ```
 
 ### Documentation: 
