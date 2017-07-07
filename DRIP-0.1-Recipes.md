@@ -1,4 +1,4 @@
-# [[Deploy Kubernetes Tutorial]]
+# [[Deploy Kubernetes]]
 # [[Post Plan for FedCloud]]
 # [[Verify Plan]]
 # [DRIP 0.1 REST API](https://qcapi-drip.github.io/DRIP-integradation/)
