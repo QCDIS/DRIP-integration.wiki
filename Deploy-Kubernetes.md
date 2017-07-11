@@ -22,7 +22,7 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X 
 ## 3. Post a TOSCA description:
 ```
 curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/tosca/mog.yml -o mog.yml
-curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @mog.yml  $HOST/drip-api/user/v1.0/tosca
+curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @mog.yml  $HOST/drip-api/user/v1.0/tosca/post
 ```
 ### Documentation: 
 * https://qcapi-drip.github.io/DRIP-integradation/resource_ToscaController.html#resource_ToscaController_post_POST
