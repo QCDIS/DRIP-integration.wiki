@@ -44,7 +44,7 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/tosca/$TOSCA_I
 ***
 ### 4.3 Get plan:
 ```
-curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/plan/$TOSCA_ID
+PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/plan/$TOSCA_ID`
 ```
 #### Documentation
 https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_plan_GET
