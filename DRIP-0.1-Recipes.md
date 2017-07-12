@@ -5,5 +5,6 @@
 ## [[Add Role to Existing Provision]]
 ## [[Post configuration for Deployer]]
 ## [[Deploy docker composer configuration]]
+## [[Log in to swarm master]]
 ## [[Verify Plan]]
 ## [[Deploy Kubernetes]]
