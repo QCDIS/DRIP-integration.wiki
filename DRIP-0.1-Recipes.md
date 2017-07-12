@@ -1,6 +1,7 @@
 # [[Post Plan for FedCloud (one VM)]]
 # [[Post Plan for FedCloud (two VMs)]]
 # [[Post EGI FedCloud Credentials]]
+# [[Provision VMs on EGI FedCloud]]
 # [[Post configuration for Deployer]]
 # [[Verify Plan]]
 # [[Add Role to Existing Provision]]
