@@ -4,5 +4,6 @@
 ## [[Provision VMs on EGI FedCloud]]
 ## [[Add Role to Existing Provision]]
 ## [[Post configuration for Deployer]]
+## [[Deploy docker composer configuration]]
 ## [[Verify Plan]]
 ## [[Deploy Kubernetes]]
