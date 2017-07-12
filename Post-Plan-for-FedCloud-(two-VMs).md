@@ -19,7 +19,7 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#
 ***
 
 
-3. Inspect uploaded plan:
+## 3. Inspect uploaded plan:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/planner/$PLAN_ID/?format=yml
 ```
