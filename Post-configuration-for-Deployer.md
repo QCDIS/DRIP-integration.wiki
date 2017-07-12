@@ -1,4 +1,5 @@
-## For playbook configurations: 
+## Playbook configurations:
+### EuroArgo use case:
 ```
 curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/playbooks/euroArgo_conf_playbook.yml -o euroArgo_conf_playbook.yml
 
@@ -7,7 +8,8 @@ CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-t
 
 ***
 
-## For docker  composer configurations: 
+## Docker  composer configuration
+### Spark Cluster
 ```
 curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/docker-composer/spark_cluster/docker-compose.yml -o docker-compose.yml
 
