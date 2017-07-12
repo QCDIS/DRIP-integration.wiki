@@ -1,4 +1,5 @@
-# [[Post Plan for FedCloud]]
+# [[Post Plan for FedCloud (one VM)]]
+# [[Post Plan for FedCloud (two VMs)]]
 # [[Post EGI FedCloud Credentials]]
 # [[Post configuration for Deployer]]
 # [[Verify Plan]]
