@@ -1,5 +1,6 @@
-# [[Deploy Kubernetes]]
 # [[Post Plan for FedCloud]]
+# [[Post EGI FedCloud Credentials]]
 # [[Post configuration for Deployer]]
 # [[Verify Plan]]
 # [[Add Role to Existing Provision]]
+# [[Deploy Kubernetes]]
