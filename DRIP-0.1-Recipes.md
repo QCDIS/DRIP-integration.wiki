@@ -4,6 +4,7 @@
 ## [[Post EGI FedCloud Credentials]]
 ## [[Provision VMs on EGI FedCloud]]
 ## [[Add Role to Existing Provision]]
+## [[Scale Provision]]
 ## [[Post configuration for Deployer]]
 ## [[Deploy docker composer configuration]]
 ## [[Get service names from swarm deployment]]
