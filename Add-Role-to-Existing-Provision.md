@@ -2,7 +2,7 @@
 ## 1. Download provision description 
 
 ```
-curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID > provision
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID > provision.json
 ```
 
 ## 2. Modify it and post it back:
