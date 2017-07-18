@@ -9,7 +9,7 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$P
 ```
 
 ### Documentation
-* https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html
+* https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_scaleDeployment_POST
 
 ***
 
