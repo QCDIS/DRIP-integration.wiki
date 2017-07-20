@@ -26,6 +26,6 @@ USERNAME=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/prov
 
 ### 6. ssh in the vm:
 ```
-ssh $USERNAME@MASTER_IP -i id_rsa
+ssh $USERNAME@$MASTER_IP -i id_rsa
 ```
 
