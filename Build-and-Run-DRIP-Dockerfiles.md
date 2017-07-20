@@ -30,4 +30,4 @@ docker-compose build
 docker-compose up -d
 ```
 
- 
+DRIP should be running in https://localhost:8443/drip-api/. You can check https://localhost:8443/drip-api/manager/v1.0/user/ids for the existing users
