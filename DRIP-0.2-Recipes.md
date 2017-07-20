@@ -3,6 +3,7 @@
 ## [[Post Scaling Plan for FedCloud]]
 ## [[Post EGI FedCloud Credentials]]
 ## [[Provision VMs on EGI FedCloud]]
+## [[Scale Provisioned Resources]]
 ## [[Add Role to Existing Provision]]
 ## [[Scale Provision]]
 ## [[Post configuration for Deployer]]
