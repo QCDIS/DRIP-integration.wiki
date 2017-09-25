@@ -166,7 +166,7 @@ Log in the master to the composer deployment web GUI at: http://$MASTER:8888/
 * https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
 * https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_delete_DELETE
 
-### 6.4 Get ansible output:
+### 6.5 Get ansible output:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/ansible/$ANSIBLE_ID
 ```
