@@ -1,4 +1,4 @@
-Welcome to the DRIP-integradation wiki!
+Welcome to the DRIP-integration wiki!
 
 # About DRIP 
 
