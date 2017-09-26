@@ -1,7 +1,7 @@
 ## 1. Choose the scaling part of the provision
 
 ```
-curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq .keyValue.
+curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq .keyValue
 ```
 
 The output will look like this:
