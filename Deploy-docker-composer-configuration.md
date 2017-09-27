@@ -1,6 +1,6 @@
 ## 1 Deploy swarm cluster with docker composer configuration:
 
-This will both deploy swarm on all VMs described in the deployment description (see [here](https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_getIds_GET) and [here](https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_delete_DELETE) on how to get stored deployments)
+This will deploy swarm on all VMs described in the deployment description (see [here](https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_getIds_GET) and [here](https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_delete_DELETE) on how to get stored deployments)
 
 
 ```
