@@ -1,21 +1,21 @@
 ## 1. Post top level plan:
 ```
-curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/plans/egi-level-0.yml -o egi-level-0.yml
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/plans/egi-level-0.yml -o egi-level-0.yml
 PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @egi-level-0.yml $HOST/drip-api/user/v1.0/planner/post/egi-level-0`
 ```
 ### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_postTop_POST
+https://qcapi-drip.github.io/DRIP-integration/resource_PlannerController.html#resource_PlannerController_postTop_POST
 
 ***
  
 
 ## 2. Post lower level plan:
 ```
-curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/plans/egi-level-1.yml -o egi-level-1.yml
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/plans/egi-level-1.yml -o egi-level-1.yml
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @egi-level-1.yml $HOST/drip-api/user/v1.0/planner/post/1/egi-level-1/$PLAN_ID
 ```
 ### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_postLow_POST
+https://qcapi-drip.github.io/DRIP-integration/resource_PlannerController.html#resource_PlannerController_postLow_POST
 ***
 
 
@@ -24,7 +24,7 @@ https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/planner/$PLAN_ID/?format=yml
 ```
 ### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_PlannerController.html#resource_PlannerController_get_GET
+https://qcapi-drip.github.io/DRIP-integration/resource_PlannerController.html#resource_PlannerController_get_GET
 
 ***
 
@@ -44,8 +44,8 @@ CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: 
 ```
 
 ### Documentation: 
-* https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_postCredentials_POST
-* https://qcapi-drip.github.io/DRIP-integradation/json_CloudCredentials.html
+* https://qcapi-drip.github.io/DRIP-integration/resource_CloudCredentialsController.html#resource_CloudCredentialsController_postCredentials_POST
+* https://qcapi-drip.github.io/DRIP-integration/json_CloudCredentials.html
 
 
 ## 5 Provision Resources (It may take some time): 
@@ -53,14 +53,14 @@ CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: 
 PROVISION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"cloudCredentialsIDs\":[\"$CLOUD_CREDENTIAL_ID\"],\"planID\": \"$PLAN_ID\"}" $HOST/drip-api/user/v1.0/provisioner/provision`
 ```
 ### Documentation
-* https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_provision_POST
-* https://qcapi-drip.github.io/DRIP-integradation/json_ProvisionRequest.html
+* https://qcapi-drip.github.io/DRIP-integration/resource_ProvisionController.html#resource_ProvisionController_provision_POST
+* https://qcapi-drip.github.io/DRIP-integration/json_ProvisionRequest.html
 ***
 
 ## 6 Deploy ansible (it may take some time):
 ### 6.1 Post prerequisites playbook:
 ```
-curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/playbooks/euroArgo_conf_playbook.yml -o euroArgo_conf_playbook.yml
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/playbooks/euroArgo_conf_playbook.yml -o euroArgo_conf_playbook.yml
 
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @euroArgo_conf_playbook.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
@@ -70,9 +70,9 @@ CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-t
 DEPLOY_CONF_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"ansible\",\"configurationID\":\"$CONFIGURATION_ID\"}" $HOST/drip-api/user/v1.0/deployer/deploy`
 ```
 #### Documentation
-* https://qcapi-drip.github.io/DRIP-integradation/resource_ConfigurationController.html#resource_ConfigurationController_post_POST
-* https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_deploy_POST
-* https://qcapi-drip.github.io/DRIP-integradation/json_DeployRequest.html
+* https://qcapi-drip.github.io/DRIP-integration/resource_ConfigurationController.html#resource_ConfigurationController_post_POST
+* https://qcapi-drip.github.io/DRIP-integration/resource_DeployController.html#resource_DeployController_deploy_POST
+* https://qcapi-drip.github.io/DRIP-integration/json_DeployRequest.html
 ***
 
 ### 6.2 Get deployment output:
@@ -83,7 +83,7 @@ for key in "${!ANSIBLE_OUT[@]}"; do  curl -k -u $USER_USERNAME:$USER_PASSWORD $H
 ```
 ### 6.3 Post exec playbook:
 ```
-curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integradation/master/playbooks/euroago_run.yml -o euroago_run.yml
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/playbooks/euroago_run.yml -o euroago_run.yml
 CONFIGURATION_EXEC_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @euroago_run.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
 ***
@@ -104,5 +104,5 @@ for key in "${!ANSIBLE_OUT[@]}"; do  curl -k -u $USER_USERNAME:$USER_PASSWORD $H
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X DELETE $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID
 ```
 ### Documentation
-* https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_delete_DELETE
+* https://qcapi-drip.github.io/DRIP-integration/resource_ProvisionController.html#resource_ProvisionController_delete_DELETE
 ***
