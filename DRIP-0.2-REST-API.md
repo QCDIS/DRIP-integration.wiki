@@ -1,1 +1,1 @@
-https://qcapi-drip.github.io/DRIP-integradation/index.html
+https://qcapi-drip.github.io/DRIP-integration/index.html
