@@ -10,7 +10,7 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/confi
 ```
 
 ## Documentation
-* https://qcapi-drip.github.io/DRIP-integradation/resource_DeployController.html#resource_DeployController_delete_DELETE
-* https://qcapi-drip.github.io/DRIP-integradation/resource_ConfigurationController.html#resource_ConfigurationController_get_GET
+* https://qcapi-drip.github.io/DRIP-integration/resource_DeployController.html#resource_DeployController_delete_DELETE
+* https://qcapi-drip.github.io/DRIP-integration/resource_ConfigurationController.html#resource_ConfigurationController_get_GET
 
 ***
