@@ -13,5 +13,5 @@ CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: 
 ```
 
 ## Documentation: 
-* https://qcapi-drip.github.io/DRIP-integradation/resource_CloudCredentialsController.html#resource_CloudCredentialsController_postCredentials_POST
-* https://qcapi-drip.github.io/DRIP-integradation/json_CloudCredentials.html
+* https://qcapi-drip.github.io/DRIP-integration/resource_CloudCredentialsController.html#resource_CloudCredentialsController_postCredentials_POST
+* https://qcapi-drip.github.io/DRIP-integration/json_CloudCredentials.html
