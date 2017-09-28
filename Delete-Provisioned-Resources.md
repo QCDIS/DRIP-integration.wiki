@@ -7,6 +7,6 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -X DELETE $HOST/drip-api/user/v1.0/prov
 ```
 
 ### Documentation
-https://qcapi-drip.github.io/DRIP-integradation/resource_ProvisionController.html#resource_ProvisionController_delete_DELETE
+https://qcapi-drip.github.io/DRIP-integration/resource_ProvisionController.html#resource_ProvisionController_delete_DELETE
 
 ***
