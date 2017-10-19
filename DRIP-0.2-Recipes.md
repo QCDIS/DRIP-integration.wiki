@@ -14,3 +14,4 @@
 ## [[Delete Provisioned Resources]] 
 ## [[Verify Plan]]
 ## [[Deploy Kubernetes]]
+## [[POST monitoring (alarm) messages]]
