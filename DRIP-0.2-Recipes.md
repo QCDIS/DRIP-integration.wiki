@@ -13,5 +13,4 @@
 ## [[Log in to swarm master]]
 ## [[Delete Provisioned Resources]] 
 ## [[Verify Plan]]
-## [[Deploy Kubernetes]]
 ## [[POST monitoring (alarm) messages]]
