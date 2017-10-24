@@ -1,16 +1,10 @@
-## 1 Get the configuration ID:
+## 1 Get the service names from swarm manager
 ```
-CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID | jq -r .configurationID`
-```
-
-## 2 Get the service names from the configuration (docker-composer)
-```
-curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/configuration/$CONFIGURATION_ID/?format=json | jq .services | jq 'keys'
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID | jq -r .managerInfo.stack_info
 
 ```
 
 ## Documentation
-* https://qcapi-drip.github.io/DRIP-integration/resource_DeployController.html#resource_DeployController_delete_DELETE
-* https://qcapi-drip.github.io/DRIP-integration/resource_ConfigurationController.html#resource_ConfigurationController_get_GET
+* hhttps://qcapi-drip.github.io/DRIP-integration/resource_DeployController.html#resource_DeployController_get_GET
 
 ***
