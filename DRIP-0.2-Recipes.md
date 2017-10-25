@@ -8,6 +8,7 @@
 ## [[Add Role to Existing Provision]]
 ## [[Post configuration for Deployer]]
 ## [[Deploy docker composer configuration]]
+## [[Get service names from composer configuration]]
 ## [[Get service names from swarm deployment]]
 ## [[Get service IDs from swarm deployment]]
 ## [[Get all docker nodes (VM) information from swarm deployment]]
