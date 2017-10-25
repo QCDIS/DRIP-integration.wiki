@@ -10,6 +10,7 @@
 ## [[Deploy docker composer configuration]]
 ## [[Get service names from swarm deployment]]
 ## [[Get service IDs from swarm deployment]]
+## [[Get all docker nodes (VM) information from swarm deployment]]
 ## [[Scale docker service]]
 ## [[Log in to swarm master]]
 ## [[Delete Provisioned Resources]] 
