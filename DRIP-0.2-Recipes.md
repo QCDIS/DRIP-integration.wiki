@@ -15,5 +15,6 @@
 ## [[Scale docker service]]
 ## [[Log in to swarm master]]
 ## [[Delete Provisioned Resources]] 
+## [[Get log events]] 
 ## [[Verify Plan]]
 ## [[POST monitoring (alarm) messages]]
