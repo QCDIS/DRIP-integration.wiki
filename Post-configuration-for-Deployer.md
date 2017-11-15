@@ -21,6 +21,13 @@ curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/docker
 
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
+
+### BEIA with Switch Monitoring
+```
+https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/docker-composer/beia/docker-compose.yml
+
+CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
+```
 ***
 ## Documentation
 * https://qcapi-drip.github.io/DRIP-integration/resource_ConfigurationController.html#resource_ConfigurationController_post_POST
