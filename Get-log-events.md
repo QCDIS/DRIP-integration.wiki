@@ -9,7 +9,9 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/logs | jq .
 ```
 
 ## Logs from Applications
-See [here](https://github.com/QCAPI-DRIP/DRIP-integration/wiki/Post-configuration-for-Deployer#application-logging) and [here](https://github.com/QCAPI-DRIP/DRIP-integration/wiki/Deploy-docker-composer-configuration#1-deploy-swarm-cluster-with-docker-composer-configuration) for deploying the [logspout](https://github.com/gliderlabs/logspout) to the provisioned infrastructure 
+To get the log events for deployed applications (dockers) you first need to deploy logspout on the swarm cluster and then the target application. 
+
+See [here](https://github.com/QCAPI-DRIP/DRIP-integration/wiki/Post-configuration-for-Deployer#application-logging) and [here](https://github.com/QCAPI-DRIP/DRIP-integration/wiki/Deploy-docker-composer-configuration#1-deploy-swarm-cluster-with-docker-composer-configuration) for deploying the [logspout](https://github.com/gliderlabs/logspout) to the provisioned infrastructure. 
 
 Get log router IP:
 ```
