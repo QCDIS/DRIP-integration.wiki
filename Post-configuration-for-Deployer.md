@@ -9,7 +9,7 @@ CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-t
 ```
 curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/playbooks/InfluxDB.yml -o InfluxDB.yml
 
-CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @euroArgo_conf_playbook.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
+CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @InfluxDB.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
 
 
