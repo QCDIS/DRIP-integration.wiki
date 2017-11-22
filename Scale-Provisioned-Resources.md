@@ -19,7 +19,7 @@ The output will look like this:
   }
 ]
 ```
-Look the topologies with the ```"tag": "scaling"```
+
 In this case we set:
 ```
 TOPOLOGY_NAME=egi_3B-level-1
