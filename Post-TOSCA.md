@@ -23,3 +23,4 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/tosca/$TOSCA_I
 ```
 ### Documentation: 
 * https://qcapi-drip.github.io/DRIP-integration/resource_ToscaController.html#resource_ToscaController_post_POST
+* https://qcapi-drip.github.io/DRIP-integration/resource_ToscaController.html#resource_ToscaController_get_GET
