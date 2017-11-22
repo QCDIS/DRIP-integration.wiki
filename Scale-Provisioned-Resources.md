@@ -1,22 +1,12 @@
 ## 1. Choose the scaling part of the provision
 
 ```
-curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq .keyValue.topology_main.topologies
+curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq .keyValue.topology_main.topologies |  jq '.[] | select(.tag=="scaling")'
 ```
 
 The output will look like this:
 ```JSON
 [
-  {
-    "topology": "egi_3A-level-1",
-    "cloudProvider": "EGI",
-    "domain": "CESNET",
-    "status": "running",
-    "tag": "fixed",
-    "statusInfo": "provisioning overhead: 35988; configuration overhead: 11963",
-    "copyOf": null,
-    "sshKeyPairId": "816a76d2-af0f-4267-82ec-1c9ba4765021"
-  },
   {
     "topology": "egi_3B-level-1",
     "cloudProvider": "EGI",
