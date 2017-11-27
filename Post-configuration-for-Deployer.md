@@ -33,6 +33,15 @@ curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/docker
 
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
+
+### BEIA
+```
+curl https://gist.githubusercontent.com/vladwing/eb1df0f52d2d58a761486685de6b001b/raw/bbebab356fff99408137bea70795770cba46390e/docker-compose.yml -o docker-compose.yml
+
+CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
+```
+
+
 ### Application Logging
 ```
 curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/docker-composer/logging/docker-compose.yml -o docker-compose.yml
