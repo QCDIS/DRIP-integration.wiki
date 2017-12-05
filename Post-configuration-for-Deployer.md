@@ -12,6 +12,13 @@ curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/playbo
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @InfluxDB.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
 
+### MOG to run via compose:
+
+```
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/playbooks/install_docker-compose.yml -o install_docker-compose.yml
+
+CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @install_docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
+```
 
 ## Docker  composer configuration
 ### Spark Cluster
