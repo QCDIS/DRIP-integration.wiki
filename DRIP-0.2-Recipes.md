@@ -6,7 +6,7 @@
 ## [[Post EGI FedCloud Credentials]]
 ## [[Post Amazon Credentials]]
 ## [[Provision VMs]]
-## [[Add Credentials Provision]]
+## [[Add Credentials to Existing Provision]]
 ## [[Scale Provisioned Resources]]
 ## [[Add Role to Existing Provision]]
 ## [[Post configuration for Deployer]]
