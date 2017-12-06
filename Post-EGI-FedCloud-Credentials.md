@@ -27,7 +27,7 @@ PROXY=`cat tmp_proxy`
 ```
 Set the cloud provider:
 ```
-CLOUD_CREDENTIAL_ID=egi
+CLOUD_PROVIDER=egi
 ```
 
 Update credentials:
