@@ -12,6 +12,21 @@ PROXY=`cat tmp_proxy`
 CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "    {\"secretKey\": \"$PROXY\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\"}" $HOST/drip-api/user/v1.0/credentials/cloud/`
 ```
 
+
+### 2.1 Update proxy to existing Credentials
+
+Get cloudCredentialsID from provision:
+```
+CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq -r .cloudCredentialsIDs[0]`
+```
+
+```
+voms-proxy-init --voms fedcloud.egi.eu --rfc
+cat /tmp/x509up_u1000 |  sed ':a;N;$!ba;s/\n/\\n/g' > tmp_proxy
+PROXY=`cat tmp_proxy`
+curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d " {\"id\": $CLOUD_CREDENTIAL_ID, \"secretKey\": \"$PROXY\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\"}" $HOST/drip-api/user/v1.0/credentials/cloud/
+```
+
 ## Documentation: 
 * https://qcapi-drip.github.io/DRIP-integration/resource_CloudCredentialsController.html#resource_CloudCredentialsController_postCredentials_POST
 * https://qcapi-drip.github.io/DRIP-integration/json_CloudCredentials.html
