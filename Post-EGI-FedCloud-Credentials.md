@@ -19,12 +19,20 @@ Get cloudCredentialsID from provision:
 ```
 CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq -r .cloudCredentialsIDs[0]`
 ```
-
+Update the proxy certificate:
 ```
 voms-proxy-init --voms fedcloud.egi.eu --rfc
 cat /tmp/x509up_u1000 |  sed ':a;N;$!ba;s/\n/\\n/g' > tmp_proxy
 PROXY=`cat tmp_proxy`
-curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d " {\"id\": $CLOUD_CREDENTIAL_ID, \"secretKey\": \"$PROXY\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\"}" $HOST/drip-api/user/v1.0/credentials/cloud/
+```
+Set the cloud provider:
+```
+CLOUD_CREDENTIAL_ID=egi
+```
+
+Update credentials:
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d " {\"id\":\"$CLOUD_CREDENTIAL_ID\", \"secretKey\": \"$PROXY\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\"}" $HOST/drip-api/user/v1.0/credentials/cloud/
 ```
 
 ## Documentation: 
