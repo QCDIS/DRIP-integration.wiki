@@ -1,10 +1,12 @@
 ## Playbook configurations:
-### EuroArgo use case:
-```
-curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/playbooks/euroArgo_conf_playbook.yml -o euroArgo_conf_playbook.yml
+### MOG to run via compose:
 
-CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @euroArgo_conf_playbook.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/playbooks/install_docker-compose.yml -o install_docker-compose.yml
+
+CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @install_docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
+```
+
 ### Configure influxDB for monitoring:
 ```
 curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/playbooks/InfluxDB.yml -o InfluxDB.yml
@@ -12,12 +14,11 @@ curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/playbo
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @InfluxDB.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
 
-### MOG to run via compose:
-
+### EuroArgo use case:
 ```
-curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/playbooks/install_docker-compose.yml -o install_docker-compose.yml
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/playbooks/euroArgo_conf_playbook.yml -o euroArgo_conf_playbook.yml
 
-CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @install_docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
+CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @euroArgo_conf_playbook.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
 
 ## Docker  composer configuration
@@ -29,7 +30,7 @@ CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-t
 ```
 ### Switch Monitoring
 ```
-curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/docker-composer/monitoring_experiment/docker-compose.yml -o docker-compose.yml
+https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/docker-composer/switch_monitoring/docker_compose.yml -o docker-compose.yml
 
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
