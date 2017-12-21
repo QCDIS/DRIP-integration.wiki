@@ -4,7 +4,7 @@ The the most calls on drip result in a response of an ID. Using this ID a user c
 
 ## 1. Register a new user:
 ```
-curl -k -u $ADMIN_USERNAME:$ADMIN_PASSWORD -H "Content-type: application/json" -X POST -d "{\"password\" : \"$USER_PASSWORD\",  \"username\" : \"$USER_USERNAME\",  \"accountNonExpired\" : true,  \"accountNonLocked\" : true,  \"credentialsNonExpired\" : true,  \"enabled\" : true,  \"roles\" : [\"USER\"]}" https://$HOST/drip-api/manager/v1.0/user/register 
+curl -k -u $ADMIN_USERNAME:$ADMIN_PASSWORD -H "Content-type: application/json" -X POST -d "{\"password\" : \"$USER_PASSWORD\",  \"username\" : \"$USER_USERNAME\",  \"accountNonExpired\" : true,  \"accountNonLocked\" : true,  \"credentialsNonExpired\" : true,  \"enabled\" : true,  \"roles\" : [\"USER\"]}" $HOST/drip-api/manager/v1.0/user/register 
 ```
 ### Documentation: 
 * https://qcapi-drip.github.io/DRIP-integration/resource_UserController.html#resource_UserController_register_POST 
