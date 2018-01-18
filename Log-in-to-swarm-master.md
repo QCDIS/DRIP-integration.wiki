@@ -2,7 +2,7 @@
 
 ### 1. Get the ssh key pairs:
 ```
- KEY_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq -r .deployerKeyPairIDs[0]`
+KEY_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq -r .deployerKeyPairIDs[0]`
 ```
 
 ### 2. Save the private key :
