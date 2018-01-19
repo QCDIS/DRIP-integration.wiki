@@ -5,7 +5,7 @@ This endpoint acts as a LIFO queue. Log events are send from the DRIP components
 To get a log event:
 
 ```
-curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/logs | jq .
+while true; do curl -s -m 3 -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/logs | jq .; sleep 0.1; done;
 ```
 
 ## Logs from Applications
