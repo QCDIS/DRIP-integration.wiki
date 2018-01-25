@@ -3,6 +3,12 @@
 PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/plan/$TOSCA_ID`
 ```
 
+
+You can set you preferred cloud provider. Note this is a preference. DRIP may not use the provider specified
+``` 
+PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/plan/$TOSCA_ID/?preferred_provider=ec2`
+```
+
 ### Inspect plan: 
 As YML
 ```
