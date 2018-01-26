@@ -4,9 +4,9 @@ PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/plann
 ```
 
 
-You can set you preferred cloud provider. Note this is a preference. DRIP may not use the provider specified
+You can set you preferred cloud provider and maximum number of VMs. Note this is a preference. DRIP may not use the provider specified
 ``` 
-PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/plan/$TOSCA_ID/?preferred_provider=ec2`
+PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/planner/plan/$TOSCA_ID/'?preferred_provider=ec2&max_vm=2'`
 ```
 
 ### Inspect plan: 
