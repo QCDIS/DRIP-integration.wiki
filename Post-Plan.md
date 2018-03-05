@@ -77,13 +77,13 @@ https://qcapi-drip.github.io/DRIP-integration/resource_PlannerController.html#re
 ## 1. Post top level plan:
 ```
 curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/plans/ec2_2-level-0.yml -o ec2_2-level-0.yml
-PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @ec2_2-level-0.yml $HOST/drip-api/user/v1.0/planner/post/egi_2-level-0`
+PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @ec2_2-level-0.yml $HOST/drip-api/user/v1.0/planner/post/ec2_2-level-0`
 ```
 
 ## 2. Post lower level plan:
 ```
 curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/plans/ec2_2-level-1.yml -o ec2_2-level-1.yml
-curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @ec2_2-level-1.yml $HOST/drip-api/user/v1.0/planner/post/1/egi_2-level-1/$PLAN_ID
+curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @ec2_2-level-1.yml $HOST/drip-api/user/v1.0/planner/post/1/ec2_2-level-1/$PLAN_ID
 ```
 
 ## 3. Inspect uploaded plan:
@@ -91,3 +91,25 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" -
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/planner/$PLAN_ID/?format=yml
 ```
 
+# Post scaling Plan for EC2 (Set Ohio as site)
+## 1. Post top level plan:
+```
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/plans/ec2_3-level-0.yml -o ec2_3-level-0.yml
+PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @ec2_3-level-0.yml $HOST/drip-api/user/v1.0/planner/post/ec2_3-level-0`
+```
+
+
+## 2. Post lower level plan:
+```
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/plans/ec2_3A-level-1.yml -o ec2_3A-level-1.yml
+curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @ec2_3A-level-1.yml $HOST/drip-api/user/v1.0/planner/post/1/ec2_3A-level-1/$PLAN_ID
+
+
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/plans/ec2_3B-level-1.yml -o ec2_3B-level-1.yml
+curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @ec2_3B-level-1.yml $HOST/drip-api/user/v1.0/planner/post/1/ec2_3B-level-1/$PLAN_ID
+```
+
+## 3. Inspect uploaded plan:
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/planner/$PLAN_ID/?format=yml
+```
