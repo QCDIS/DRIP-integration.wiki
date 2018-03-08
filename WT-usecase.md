@@ -70,7 +70,7 @@ curl -H "Content-type: application/json"  http://$LOG_ROUTER_IP:8000/logs
 
 
 # WT application
-## Register to docker-hun:
+## Register to docker-hub:
 ```
 curl https://raw.githubusercontent.com/skoulouzis/DRIP/master/docs/playbooks/set_dockerhub_credentials2.yml?token=$ANS_TOKEN -o set_dockerhub_credentials2.yml
 ```
@@ -78,7 +78,7 @@ curl https://raw.githubusercontent.com/skoulouzis/DRIP/master/docs/playbooks/set
 username: USER
 password: PASSS 
 email: XXXXX
-##Post:
+## Post:
 ```
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @set_dockerhub_credentials2.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
@@ -93,7 +93,7 @@ while IFS="=" read -r key value; do ANSIBLE_OUT[$key]="$value"; done < <(curl -k
 for key in "${!ANSIBLE_OUT[@]}"; do curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/ansible/${ANSIBLE_OUT[$key]} 2>/dev/null | jq .result; done
 
 ```
-## Deploy Configuration:
+## Deploy WT Configuration:
 ```
 curl https://raw.githubusercontent.com/skoulouzis/DRIP/master/docs/composer_files/WT/wt.yml?token=$TOKEN -o docker-compose.yml
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
