@@ -108,12 +108,14 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD   $HOST/drip-api/user/v1.0/deployer/con
 DEPLOY_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"swarm\",\"configurationID\":\"$CONFIGURATION_ID\"}" $HOST/drip-api/user/v1.0/deployer/deploy`
 ```
 
-## Check if deployment has errors:
+## Check if all services are deployed :
 ```
-curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID | jq -r .managerInfo.services_info | jq '.[] | select(.error!="")'
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID | jq -r .managerInfo.stack_info | jq '.[] |  select(.replicas=="0/1")'
 ```
-Although the deployment may be done, initialization may take some time. So some minutes the command above will show that the deployment has errors 
-
+To check all services: 
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID | | jq -r .managerInfo.stack_info
+```
 # Check application
 ## Get web frontend IP:
 ```
