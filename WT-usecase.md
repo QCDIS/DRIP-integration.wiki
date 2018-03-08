@@ -72,7 +72,7 @@ curl -H "Content-type: application/json"  http://$LOG_ROUTER_IP:8000/logs
 # WT application
 ## Register to docker-hun:
 ```
-curl https://raw.githubusercontent.com/skoulouzis/DRIP/master/docs/playbooks/set_dockerhub_credentials2.yml?token=$TOKEN -o set_dockerhub_credentials2.yml
+curl https://raw.githubusercontent.com/skoulouzis/DRIP/master/docs/playbooks/set_dockerhub_credentials2.yml?token=$ANS_TOKEN -o set_dockerhub_credentials2.yml
 ```
 ## Change the lines:
 username: USER
