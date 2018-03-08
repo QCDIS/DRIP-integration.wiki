@@ -95,7 +95,7 @@ for key in "${!ANSIBLE_OUT[@]}"; do curl -k -u $USER_USERNAME:$USER_PASSWORD $HO
 ```
 ## Deploy WT Configuration:
 ```
-curl https://raw.githubusercontent.com/skoulouzis/DRIP/master/docs/composer_files/WT/wt.yml?token=$TOKEN -o docker-compose.yml
+curl https://raw.githubusercontent.com/skoulouzis/DRIP/master/docs/composer_files/WT/wt.yml?token=$DOC_TOKEN -o docker-compose.yml
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
 ## Inspect Configuration:
