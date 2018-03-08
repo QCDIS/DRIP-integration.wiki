@@ -27,7 +27,7 @@ For [EGI](https://github.com/QCAPI-DRIP/DRIP-integration/wiki/Post-EGI-FedCloud-
 
 For [EC2](https://github.com/QCAPI-DRIP/DRIP-integration/wiki/Post-Amazon-Credentials)
 
-#Provision
+# Provision
 ## Provision Resources (It may take some time):
 ```
 PROVISION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"cloudCredentialsIDs\":[\"$CLOUD_CREDENTIAL_ID\"],\"planID\": \"$PLAN_ID\"}" $HOST/drip-api/user/v1.0/provisioner/provision`
@@ -39,15 +39,15 @@ PROVISION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: applica
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq .
 ```
 
-#Application Logging
-##Post configuration
+# Application Logging
+## Post configuration
 ```
 curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/docker-composer/logging/docker-compose.yml -o docker-compose.yml
 
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
 
-##Inspect Configuration:
+## Inspect Configuration:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD   $HOST/drip-api/user/v1.0/deployer/configuration/$CONFIGURATION_ID/?format=yml
 ```
@@ -57,7 +57,7 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD   $HOST/drip-api/user/v1.0/deployer/con
 DEPLOY_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"swarm\",\"configurationID\":\"$CONFIGURATION_ID\"}" $HOST/drip-api/user/v1.0/deployer/deploy`
 ```
 
-##Get log router IP:
+## Get log router IP:
 ```
 LOG_ROUTER_IP=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq -r .deployParameters | jq '.[] | select(.role=="master")' | jq -r .ip`
 ```
@@ -69,12 +69,12 @@ curl -H "Content-type: application/json"  http://$LOG_ROUTER_IP:8000/logs
 ``` 
 
 
-#WT application
+# WT application
 ## Register to docker-hun:
 ```
 curl https://raw.githubusercontent.com/skoulouzis/DRIP/master/docs/playbooks/set_dockerhub_credentials2.yml?token=$TOKEN -o set_dockerhub_credentials2.yml
 ```
-##Change the lines:
+## Change the lines:
 username: USER
 password: PASSS 
 email: XXXXX
@@ -87,7 +87,7 @@ CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-t
 ```
 DEPLOY_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"ansible\",\"configurationID\":\"$CONFIGURATION_ID\"}" $HOST/drip-api/user/v1.0/deployer/deploy`
 ```
-##Check output:
+## Check output:
 ```
 while IFS="=" read -r key value; do ANSIBLE_OUT[$key]="$value"; done < <(curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID | jq .ansibleOutputList | jq -r "to_entries|map(\"\(.key)=\(.value)\")|.[]")
 for key in "${!ANSIBLE_OUT[@]}"; do curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/ansible/${ANSIBLE_OUT[$key]} 2>/dev/null | jq .result; done
@@ -98,24 +98,24 @@ for key in "${!ANSIBLE_OUT[@]}"; do curl -k -u $USER_USERNAME:$USER_PASSWORD $HO
 curl https://raw.githubusercontent.com/skoulouzis/DRIP/master/docs/composer_files/WT/wt.yml?token=$TOKEN -o docker-compose.yml
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
-##Inspect Configuration:
+## Inspect Configuration:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD   $HOST/drip-api/user/v1.0/deployer/configuration/$CONFIGURATION_ID/?format=yml
 ```
 
-##Deploy swarm cluster with docker composer configuration:
+## Deploy swarm cluster with docker composer configuration:
 ```
 DEPLOY_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d "{\"provisionID\":\"$PROVISION_ID\",\"managerType\":\"swarm\",\"configurationID\":\"$CONFIGURATION_ID\"}" $HOST/drip-api/user/v1.0/deployer/deploy`
 ```
 
-##Check if deployment has errors:
+## Check if deployment has errors:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPLOY_ID | jq -r .managerInfo.services_info | jq '.[] | select(.error!="")'
 ```
 Although the deployment may be done, initialization may take some time. So some minutes the command above will show that the deployment has errors 
 
-#Check application
-##Get web frontend IP:
+# Check application
+## Get web frontend IP:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq -r .deployParameters | jq '.[] | select(.role=="master")' | jq -r .ip
 ```
