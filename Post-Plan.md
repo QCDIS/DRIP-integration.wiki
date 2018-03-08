@@ -113,3 +113,19 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" -
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/planner/$PLAN_ID/?format=yml
 ```
+
+# Post Plan for VirtualBOX (one VM)
+
+## 1. Post top level plan:
+```
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/plans/vb-level-0.yml -o vb-level-0.yml
+PLAN_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @vb-level-0.yml $HOST/drip-api/user/v1.0/planner/post/vb-level-0`
+```
+
+***
+
+## 2. Post lower level plan:
+```
+curl https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/plans/vb-level-1.yml -o vb-level-1.yml
+curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @vb-level-1.yml $HOST/drip-api/user/v1.0/planner/post/1/vb-level-1/$PLAN_ID
+```
