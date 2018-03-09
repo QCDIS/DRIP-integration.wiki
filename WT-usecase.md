@@ -1,3 +1,5 @@
+The sequence of calls can be executed with postman from [here](https://documenter.getpostman.com/view/3889785/wt-usecase/RVnVDKbv)
+
 # Post Scaling Plan for FedCloud (two medium VM)
 
 ## Post top level plan:
