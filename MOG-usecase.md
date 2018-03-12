@@ -1,3 +1,5 @@
+The sequence of calls can be executed with postman from [here](https://documenter.getpostman.com/view/3889785/mog-usecase/RVnVG1P4)
+
 # Post Plan for FedCloud (one mammoth VM)
 
 ## Post top level plan:
