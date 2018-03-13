@@ -69,7 +69,8 @@ curl -H "Content-type: application/json"  http://$LOG_ROUTER_IP:8000/logs
 ``` 
 ## Deploy BEIA Configuration:
 ```
-curl https://raw.githubusercontent.com/skoulouzis/DRIP/master/docs/composer_files/beia/beia_docker-compose.yml?token=$DOC_TOKEN -o docker-compose.yml
+
+curl https://raw.githubusercontent.com/skoulouzis/DRIP/master/docs/composer_files/beia/docker-compose.yml?token=$DOC_TOKEN -o docker-compose.yml
 
 CONFIGURATION_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -X POST -H "Content-type: text/plain" --data-binary @docker-compose.yml $HOST/drip-api/user/v1.0/deployer/configuration/post`
 ```
