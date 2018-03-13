@@ -92,3 +92,10 @@ curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/deployer/$DEPL
 ```
 
 # Check application
+Get the IP addresses of the VMs:
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD -X GET $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq .deployParameters
+```
+1. In chrome install [Host Switch Plus](https://chrome.google.com/webstore/detail/host-switch-plus/bopepoejgapmihklfepohbilpkcdoaeo) 
+2. For each IP add the host *.beia.switch
+3. Open http://graphite.beia.switch and http://grafana.beia.switch
