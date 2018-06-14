@@ -15,7 +15,7 @@ CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: 
 
 
 ### 2.1 Update proxy to existing Credentials
-
+## Via posting the proxy
 Get cloudCredentialsID from provision:
 ```
 CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq -r .cloudCredentialsIDs[0]`
@@ -34,6 +34,15 @@ CLOUD_PROVIDER=egi
 Update credentials:
 ```
 curl -k -u $USER_USERNAME:$USER_PASSWORD -H "Content-type: application/json" -X POST -d " {\"id\":\"$CLOUD_CREDENTIAL_ID\", \"secretKey\": \"$PROXY\",\"accessKeyId\": \"$MY_PROXY_USERNAME\",\"cloudProviderName\":\"$CLOUD_PROVIDER\"}" $HOST/drip-api/user/v1.0/credentials/cloud/
+```
+
+## Via uploading the proxy file 
+Get cloudCredentialsID from provision:
+```
+CLOUD_CREDENTIAL_ID=`curl -k -u $USER_USERNAME:$USER_PASSWORD $HOST/drip-api/user/v1.0/provisioner/$PROVISION_ID | jq -r .cloudCredentialsIDs[0]`
+```
+```
+curl -k -u $USER_USERNAME:$USER_PASSWORD -F file=@/tmp/x509up_u1000  $HOST/drip-api/user/v1.0/credentials/cloud/upload/$CLOUD_CREDENTIAL_ID
 ```
 
 ## Documentation: 
