@@ -14,5 +14,9 @@ In this tutorial will cover the following steps:
 
 
 # Prerequisites
-* [postman](https://www.getpostman.com/apps)
+We will use [postman](https://www.getpostman.com/apps) to send requests to DRIP
+
+# Process 
+## Import Collection 
+Start postman and import [this](https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/postman/collection/storm_collection.json) collection. Read [this](https://www.getpostman.com/docs/v6/postman/collections/data_formats) guide for how to import a collection
 
