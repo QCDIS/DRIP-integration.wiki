@@ -1,4 +1,4 @@
-##Introduction
+# Introduction
 
 The Dynamic Real-time infrastructure planner (DRIP) allows application developers to seamlessly customize virtual infrastructure, provisioning the virtual infrastructure deploy docker compose applications onto the virtual infrastructure, and scale both the docker services and the virtual infrastructure
 
