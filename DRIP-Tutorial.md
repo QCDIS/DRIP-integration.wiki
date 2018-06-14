@@ -8,9 +8,7 @@ In this tutorial will cover the following steps:
 3. Deploy a monitoring container to collect performance metrics (CPU, memory usage etc.) from the docker containers running on the VMs 
 4. Scale out the storm worker (called supervisor) to improve performance 
 
-<img src="https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/images/tutorial_arch.png" width="100">
-
-![Architecture|small](https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/images/tutorial_arch.png).
+<img src="https://raw.githubusercontent.com/QCAPI-DRIP/DRIP-integration/master/images/tutorial_arch.png" width="300">
 
 
 
