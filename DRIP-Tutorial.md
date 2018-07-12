@@ -1,6 +1,15 @@
+# DRIP Hands on 
+## Introduction 
+The Dynamic Real-time infrastructure planner (DRIP) allows application developers to seamlessly customize virtual infrastructure, provisioning the virtual infrastructure deploy docker compose applications onto the virtual infrastructure, and scale both the docker services and the virtual infrastructure
+In this tutorial will cover the following steps:
+Provision VMs on the EGI FedCloud
+Deploy a storm cluster implemented as docker compose application. On that storm cluster we will deploy a topology that contentiously processes in “nearly real-time" (NRT) values read from sensors to determine the quality of the measurements. The storm topology uses modified z score to detect outliers in the incoming values
+Scale out the storm worker (called supervisor) and evaluate the effect on performance 
+
+The figure shows the overall architecture. 
 
 
-Application Components and Concepts
+## Application Components and Concepts
 Apache Storm: Is an open source distributed realtime computation system. It process streams of "real-time" data. It is basic components are Nimbus (a task coordinator) and Supervision ( a worker executing topologies). Topologies are pipelines where data streams are passed from one processing node to the next. A storm topology introduces latency in the data passing through it affecting how “recent” they are. 
 RabbitMQ: RabbitMQ is an open source message broker.  Message brokers very simply put are queues that allow to publish and consume messages. They mediate communication among applications, minimizing the mutual awareness that applications should have of each other in order to be able to exchange messages, effectively implementing decoupling.
 InfluxDB: Is an open-source time series database. Time series database are optimized for handling time series data, arrays of numbers indexed by time. They effectively store data in the form: <VALUE> <TIME> 
@@ -11,7 +20,7 @@ Figure 2 Shows the application and how each component is connected
 
 Figure 2. Application architecture 
 
-Requirements
+## Requirements
 All requests will be send to DRIP via postman so it is necessary to be installed 
 Python 2.7 
 Python pip (can be installed by typing on a terminal: python get-pip.py)
@@ -19,7 +28,7 @@ Pika python library (can be installed by typing:  pip install pika)
 
 
 
-Resources
+## Resources
 The collection of requests to be imported in postman. These are all the requests to send to DRIP and can be downlaoded from here:  https://raw.githubuserconte`nt.com/QCAPI-DRIP/DRIP-integration/master/postman/collection/storm_usecase.postman_collection.json
 The environment file. This file contains all the credentials and URL to send the requests to DRIP. This file will be provided to each student separately. The naming scheme is strotm_usecase_<USER_NAME>.postman_environment.json
 The proxy certificate. This file allows us to create and delete VMs in the EGI FedCloud. This file will be provided to each student separately.
@@ -28,7 +37,7 @@ The dashboard files. This files are used by grafana to pre-configure the dashboa
 The python script generates random values to emulate and external sensor. The file can be found here: https://raw.githubusercontent.com/skoulouzis/lightning/demo/src/main/python/annotated_atomic_observation_rabbit_writer.py. To execute type python annotated_atomic_observation_rabbit_writer.py $MASTER_IP 10 . This will generate 10 random observations (messages) per second.  You can check if the message go to RabbitMQ by opening http://$MASTER_IP:15672/#/queues 
 In case you can’t run the above script and use windows you can try this binary: https://github.com/skoulouzis/lightning/releases/download/v0.1-beta/random_value_generator.zip 
 
-Walkthrough 
+## Walkthrough 
 -Start postman 
 
 
