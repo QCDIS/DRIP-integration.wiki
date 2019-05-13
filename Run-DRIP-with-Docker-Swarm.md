@@ -19,6 +19,6 @@ cd DRIP-integration-0.2.4/Dockerfiles
 docker stack deploy -c docker-compose.yml drip 
 ```
 
-DRIP should be running in http://localhost:8080/drip-api/. You can check https://localhost:8080/drip-api/manager/v1.0/user/ids for the existing users
+DRIP should be running in http://localhost:8080/drip-api/. You can check http://localhost:8080/drip-api/manager/v1.0/user/ids for the existing users
 
 The default username and password are: 'admin', 'admin'
