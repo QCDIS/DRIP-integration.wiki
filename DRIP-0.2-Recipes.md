@@ -5,6 +5,7 @@
 ## [[Post EGI FedCloud Credentials]]
 ## [[Post Amazon Credentials]]
 ## [[Post Dummy VirtualBox Credentials]]
+## [[Post ExoGeni Credentials]]
 ## [[Provision VMs]]
 ## [[Scale Provisioned Resources]]
 ## [[Add Role to Existing Provision]]
