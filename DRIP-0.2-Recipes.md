@@ -1,3 +1,4 @@
+## [[Register new user]]
 ## [[Post TOSCA]]
 ## [[Plan based on TOSCA]]
 ## [[Post Plan]]
